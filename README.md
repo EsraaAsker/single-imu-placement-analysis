@@ -1,5 +1,7 @@
 # Single-IMU Placement and Overlap Analysis
 
+![tests](https://github.com/EsraaAsker/single-imu-placement-analysis/actions/workflows/tests.yml/badge.svg)
+
 One question drives this notebook: in the KneE-PAD squat data, the first error state (Error-1) overlaps Correct so heavily that a model cannot separate it. Can one IMU, or the fixed pair of sensors 3+6, carry a task that is actually observable from the signal?
 
 The notebook is self-contained: it loads the official raw recordings, rebuilds the reference preprocessing, and produces the overlap diagnostics, the fold table and the sensor-count comparison in one run.
@@ -27,6 +29,14 @@ jupyter notebook src/KneE_PAD_Overlap_Error1_Final_SelfContained.ipynb
 ```
 
 Set `DATASET_PATH` at the top of the first code cell to the local copy of the raw KneE-PAD dataset, then run all cells. `src/validate_overlap_notebook.py` checks that the notebook is internally consistent before you rely on its tables.
+
+## Tests
+
+```bash
+python -m pytest -q
+```
+
+Five tests keep the notebook honest: it is valid JSON with code cells, it reads `DATASET_PATH` rather than a machine path, the validator parses, nothing hardcodes a home directory, and the README documents the protocol, the outputs and the run steps. CI runs them on every push.
 
 The notebook is published without stored outputs, so the figures and tables appear when you run it.
 

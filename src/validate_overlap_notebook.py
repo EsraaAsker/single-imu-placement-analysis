@@ -1,6 +1,6 @@
-import json, ast
+import json, ast, os
 from pathlib import Path
-p=Path('/home/ubuntu/work/KneE_PAD_Overlap_Error1_Final_SelfContained.ipynb')
+p=Path(os.environ.get('KNEEPAD_NOTEBOOK', Path(__file__).resolve().parent/'KneE_PAD_Overlap_Error1_Final_SelfContained.ipynb'))
 nb=json.loads(p.read_text(encoding='utf-8'))
 assert nb.get('nbformat')==4
 errs=[]
